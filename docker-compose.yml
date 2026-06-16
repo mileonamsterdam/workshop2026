@@ -1,0 +1,17 @@
+services:
+  ubuntu-dev:
+    build:
+      context: ./containers/ubuntu-dev/config
+    image: ubuntu-dev:latest
+    container_name: ubuntu-dev
+    ports:
+      - "2222:22"
+    volumes:
+      - ./containers/ubuntu-dev/workspace:/home/dev/workspace
+      - vscode-server:/home/dev/.vscode-server
+      - cache:/home/dev/.cache
+volumes:
+  vscode-server:
+    driver: local
+  cache:
+    driver: local
